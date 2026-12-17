@@ -4,7 +4,7 @@
 
 OrderFlow centraliza el registro, organización y seguimiento de pedidos mediante una interfaz diseñada para agilizar las operaciones diarias, controlar compromisos de entrega y mantener la trazabilidad de cada solicitud.
 
-> **Estado actual del proyecto:** MVP (Minimum Viable Product) en fase de construcción de arquitectura base, con persistencia local en el navegador (`localStorage`) y sin dependencias externas.
+> **Estado actual del proyecto:** primer corte de la pantalla **Pedidos** (lista, filtros, búsqueda y panel para registrar). Los datos de ejemplo viven en `localStorage`. Inicio de sesión, Clientes, Configuración, cambio de estado y detalle quedan para los cortes siguientes. Sin dependencias externas.
 
 ---
 

@@ -35,6 +35,7 @@ Cada decisión indica su porqué y su estado. Todas las decisiones de diseño, n
 | D23 | El acceso a OrderFlow se realiza mediante **usuario corto y PIN/contraseña**, con sesión persistente para no interrumpir la jornada y cierre de sesión rápido para cambio de turno. | Agiliza el ingreso en equipos compartidos de taller o planta sin perder la velocidad de apertura directa en pedidos (D1, D8). | Confirmada por Esteban el 16/12/2026 |
 | D24 | Se establecen dos roles del sistema: **Administrador** (acceso total y gestión de usuarios) y **Coordinador** (gestión operativa de pedidos y clientes). | Se adapta a la estructura real de talleres y pymes productivas sin añadir complejidad innecesaria al MVP. | Confirmada por Esteban el 16/12/2026 |
 | D25 | La creación, edición y desactivación de usuarios se realiza dentro de la vista **Configuración** (visible solo para Administradores) y alimenta automáticamente la lista de **Responsables** en el formulario de pedidos. | Mantiene el menú lateral en 3 opciones (D11), elimina nombres fijos en el código y conserva el historial de usuarios inactivos. | Confirmada por Esteban el 16/12/2026 |
+| D26 | La eliminación definitiva de pedidos se ubica dentro del modal de detalle del pedido, requiere confirmación en dos pasos y está restringida al rol **Administrador**. | Evita borrados accidentales en la tabla principal durante la operación rápida (D1, D6) y mantiene la trazabilidad operativa para Coordinadores (quienes usan el estado Cancelado). | Confirmada por Esteban el 17/12/2026 |
 
 ## Glosario de términos (D15, D23–D25)
 
@@ -50,6 +51,7 @@ Cada decisión indica su porqué y su estado. Todas las decisiones de diseño, n
 | Formato de fechas | dd/mm/aaaa; fecha y hora como dd/mm/aaaa hh:mm | Tabla, detalle e historial |
 | Persona a cargo | Responsable | Tabla, filtro, formulario y detalle |
 | Control de acceso | Iniciar sesión, Cerrar sesión, Usuario, Rol (Administrador / Coordinador) | Pantalla de acceso, barra lateral y Configuración |
+| Eliminar un pedido | Eliminar pedido (botón en detalle con confirmación en dos pasos y aviso `"PED-00000 eliminado"`) | Modal de detalle (solo Administrador) |
 
 Significado de los estados: **Pendiente** (recibido, sin iniciar), **En proceso** (en trabajo), **Listo** (terminado, por entregar), **Entregado** (recibido por el cliente) y **Cancelado** (no se hará).
 

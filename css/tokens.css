@@ -1,0 +1,36 @@
+:root {
+  --font: "Segoe UI", "Helvetica Neue", sans-serif;
+  --sidebar: #152238;
+  --sidebar-raised: #24344d;
+  --sidebar-text: #e7eef8;
+  --sidebar-muted: #b7c3d6;
+  --canvas: #eef2f6;
+  --surface: #ffffff;
+  --ink: #152238;
+  --muted: #5c6b82;
+  --line: #e3e8ef;
+  --line-strong: #d5dce6;
+  --blue: #1f4fd8;
+  --blue-soft: #e8f0ff;
+  --danger: #c42318;
+  --danger-soft: #fdecec;
+  --ok: #157a3a;
+  --ok-soft: #e7f6ec;
+  --process: #1d4ed8;
+  --process-soft: #e7eefc;
+  --pending: #526074;
+  --pending-soft: #f2f4f7;
+  --shadow: 0 1px 2px rgba(21, 34, 56, 0.05);
+  --sidebar-width: 15.25rem;
+  --panel-width: 23rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+}

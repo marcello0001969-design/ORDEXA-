@@ -15,12 +15,13 @@ description: Reglas obligatorias de arquitectura, glosario de términos, enfoque
 - **Dominio inicial:** Empresas de fabricación y producción (talleres, metalmecánica, carpintería industrial, manufactura ligera). Todo dato de ejemplo, semilla inicial o prueba debe reflejar este sector.
 - **Alcance MVP:** No agregar módulos grandes fuera de alcance (inventario, compras, MRP avanzado) sin validación previa.
 
-## 2. Control de Acceso, Usuarios y Roles (D23, D24, D25)
+## 2. Control de Acceso, Usuarios y Roles (D23, D24, D25, D26)
 - **Autenticación rápida:** Login mediante **usuario corto** y **PIN/contraseña** con sesión persistente en el navegador y botón visible de **Cerrar sesión** para cambio de turno.
 - **Roles permitidos:** Únicamente **Administrador** y **Coordinador**. (Prohibido usar "Operario").
   - `Administrador`: Acceso completo a pedidos, clientes y gestión de usuarios en `Configuración`.
   - `Coordinador`: Gestión operativa de pedidos y clientes; sin acceso a crear o desactivar usuarios.
 - **Sincronización con Responsables:** Los usuarios activos creados en `Configuración` alimentan dinámicamente el selector `Responsable` del formulario de pedidos. Al desactivar un usuario se conserva su historial en pedidos previos.
+- **Eliminación controlada de pedidos (D26):** Solo el rol `Administrador` puede eliminar pedidos definitivamente, únicamente desde el modal de detalle (`detailView.js`) y mediante confirmación en dos pasos (aviso: `"PED-00000 eliminado"`). En la tabla principal no se muestran botones de borrado para evitar clics accidentales.
 
 ## 3. Stack y Guía Técnica de Desarrollo (D18, D19, D22)
 - **Stack estricto:** HTML5 semántico, CSS3 puro (variables en `tokens.css` y estilos por componentes) y JavaScript puro (ES Modules). **Prohibido** usar React, jQuery o librerías externas.

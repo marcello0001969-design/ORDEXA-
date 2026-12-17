@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos · OrderFlow</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#lista">Saltar a los pedidos</a>
+    <div class="app is-panel-open">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+              <path d="M12 3 20 7.5 12 12 4 7.5 12 3Z"></path>
+              <path d="M4 7.5V16.5L12 21V12"></path>
+              <path d="M20 7.5V16.5L12 21"></path>
+            </svg>
+          </span>
+          <span>
+            <span class="brand__name">OrderFlow</span>
+            <span class="brand__tag">Sistema de fabricación</span>
+          </span>
+        </div>
+        <nav class="nav" aria-label="Secciones">
+          <button type="button" class="nav-item is-active" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M8 4h8l1 3H7l1-3Z"></path>
+              <path d="M6 7h12v13H6V7Z"></path>
+              <path d="M9 12h6M9 16h4"></path>
+            </svg>
+            Pedidos
+          </button>
+          <button type="button" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="8" r="3"></circle>
+              <path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14.4 16 15 19"></path>
+              <circle cx="17" cy="9" r="2.2"></circle>
+              <path d="M16.2 14.6c2.2.3 3.8 1.6 4.3 4.4"></path>
+            </svg>
+            Clientes
+          </button>
+          <button type="button" class="nav-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"></path>
+            </svg>
+            Configuración
+          </button>
+        </nav>
+        <div class="session">
+          <div>
+            <span class="session__name" id="sesion-nombre">Esteban Vanegas</span>
+            <span class="session__role" id="sesion-rol">Administrador</span>
+          </div>
+          <button type="button" class="session__logout" aria-label="Cerrar sesión">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M10 7V5H5v14h5v-2"></path>
+              <path d="M10 12h9"></path>
+              <path d="m16 9 3 3-3 3"></path>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace" id="lista">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Pedidos</h1>
+            <p class="page-subtitle">Gestión y seguimiento de pedidos</p>
+          </div>
+          <form class="search" role="search">
+            <label class="sr-only" for="buscar">Buscar pedido, cliente o responsable</label>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input id="buscar" type="search" placeholder="Buscar pedido, cliente o responsable..." autocomplete="off">
+          </form>
+          <button type="button" class="button button--primary button--compact" id="abrir-panel" hidden>Registrar pedido</button>
+        </header>
+
+        <div class="filters" id="filtros" role="toolbar" aria-label="Filtrar pedidos"></div>
+
+        <div class="table-card">
+          <table class="orders" id="tabla-pedidos">
+            <caption class="sr-only">Lista de pedidos</caption>
+            <thead>
+              <tr>
+                <th class="col-pedido" scope="col">Pedido</th>
+                <th scope="col">Cliente</th>
+                <th class="col-descripcion" scope="col">Descripción</th>
+                <th class="col-entrega" scope="col">Entrega estimada</th>
+                <th class="col-responsable" scope="col">Responsable</th>
+                <th class="col-estado" scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="pedidos"></tbody>
+          </table>
+          <p class="empty" id="vacio" hidden>Ningún pedido en este filtro.</p>
+        </div>
+      </main>
+
+      <aside class="panel" id="panel-registro" aria-labelledby="panel-titulo">
+        <div class="panel__header">
+          <div>
+            <h2 id="panel-titulo">Registrar pedido</h2>
+            <p>El número y la fecha de recepción se asignan solos.</p>
+          </div>
+          <button type="button" class="icon-button" id="cerrar-panel" aria-label="Cerrar panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <form id="form-pedido" novalidate>
+          <fieldset class="chips">
+            <legend>Clientes frecuentes</legend>
+            <div class="chip-row" id="clientes-frecuentes"></div>
+          </fieldset>
+          <div class="field">
+            <label for="cliente">Cliente <span class="req" aria-hidden="true">*</span></label>
+            <input id="cliente" name="cliente" type="text" list="clientes-conocidos" placeholder="Buscar o ingresar cliente..." autocomplete="off" required>
+            <datalist id="clientes-conocidos"></datalist>
+            <p class="field-error" id="error-cliente"></p>
+          </div>
+          <div class="field">
+            <label for="descripcion">Descripción del pedido <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Piezas, material o plano..." required></textarea>
+            <p class="field-error" id="error-descripcion"></p>
+          </div>
+          <div class="field">
+            <label for="entregaEstimada">Entrega estimada <span class="req" aria-hidden="true">*</span></label>
+            <input id="entregaEstimada" name="entregaEstimada" type="date" required>
+            <p class="field-error" id="error-entregaEstimada"></p>
+          </div>
+          <div class="field">
+            <label for="responsable">Responsable <span class="req" aria-hidden="true">*</span></label>
+            <select id="responsable" name="responsable" required></select>
+            <p class="field-error" id="error-responsable"></p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="button button--primary" data-action="otro">
+              Registrar y crear otro <span class="hint">(Enter)</span>
+            </button>
+            <button type="submit" class="button button--secondary" data-action="cerrar">Registrar y cerrar</button>
+            <button type="button" class="button button--ghost" id="cancelar-pedido">Cancelar</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
