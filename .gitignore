@@ -16,18 +16,26 @@ Desktop.ini
 !.cursor/rules/
 !.cursor/rules/**
 
-# Dependencias y logs
+# Dependencias, build y pruebas
 node_modules/
+dist/
+build/
+coverage/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Variables de entorno y credenciales futuras
+# Variables de entorno y credenciales privadas
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+serviceAccount*.json
 
-# Archivos temporales y respaldos
+# Caché y archivos temporales
+.cache/
+.parcel-cache/
 *.log
 *.tmp
 *.bak
